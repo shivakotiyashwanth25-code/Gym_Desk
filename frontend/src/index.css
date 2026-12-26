@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0d0e10;
+    color: #eceef2;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #131518;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b2f38;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d434f;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .gd-card {
+    @apply bg-surface border border-graphite rounded-xl shadow-card;
+  }
+
+  .gd-input {
+    @apply w-full bg-charcoal border border-graphite rounded-lg px-3.5 py-2.5 text-sm text-silver-bright placeholder:text-silver-muted/70 focus:outline-none focus:border-silver/70 focus:ring-1 focus:ring-silver/30 transition-colors;
+  }
+
+  .gd-select {
+    @apply w-full bg-charcoal border border-graphite rounded-lg px-3.5 py-2.5 text-sm text-silver-bright focus:outline-none focus:border-silver/70 focus:ring-1 focus:ring-silver/30 transition-colors;
+  }
+
+  .gd-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-silver-muted mb-1.5;
+  }
+
+  .gd-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-silver-bright text-obsidian px-4 py-2.5 text-sm font-semibold hover:bg-white active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  .gd-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-elevated border border-graphite text-silver-bright px-4 py-2.5 text-sm font-medium hover:border-silver/40 hover:bg-[#252932] disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  .gd-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2.5 text-sm font-medium hover:bg-red-500/20 hover:border-red-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  .gd-table-head {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-silver-muted bg-charcoal/80 border-b border-graphite;
+  }
+
+  .gd-table-row {
+    @apply border-b border-graphite/60 last:border-b-0 hover:bg-elevated/40 transition-colors;
+  }
+}
+
+/* Subtle fade-in for page views and modals */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out forwards;
+}
