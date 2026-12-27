@@ -218,6 +218,10 @@ const RegisterPage = () => {
             </>
           )}
         </div>
+
+        <p className="mt-6 text-center text-xs text-silver-muted">
+          © {new Date().getFullYear()} GymDesk. All rights reserved.
+        </p>
       </div>
     </div>
   );

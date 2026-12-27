@@ -168,6 +168,10 @@ const AppLayout = ({ role }) => {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
           <Outlet />
         </main>
+
+        <footer className="border-t border-graphite/60 py-4 px-4 sm:px-6 lg:px-8 text-center text-xs text-silver-muted">
+          © {new Date().getFullYear()} GymDesk. All rights reserved.
+        </footer>
       </div>
     </div>
   );

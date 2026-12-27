@@ -283,7 +283,7 @@ const HomePage = () => {
       {/* Footer */}
       <footer className="py-10 bg-obsidian">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-muted">
-          <p>© {new Date().getFullYear()} GymDesk. Built for modern gym management.</p>
+          <p>© {new Date().getFullYear()} GymDesk. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link to="/login" className="hover:text-silver-bright transition-colors">
               Sign In
