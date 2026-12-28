@@ -9,6 +9,8 @@ import {
   RefreshCw,
   Loader2,
   Check,
+  Search,
+  X,
 } from 'lucide-react';
 import api from '../../api/axios';
 import Alert from '../../components/common/Alert';
@@ -20,6 +22,7 @@ import { formatDate, formatDateString, getTodayInputDate } from '../../utils/for
 const AttendancePage = () => {
   const [date, setDate] = useState(getTodayInputDate());
   const [eligible, setEligible] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [bulkSaving, setBulkSaving] = useState(false);
   const [savingMemberIds, setSavingMemberIds] = useState({});
@@ -144,6 +147,22 @@ const AttendancePage = () => {
   const absentCount = eligible.filter((r) => r.status === 'Absent').length;
   const unmarkedCount = eligible.length - presentCount - absentCount;
 
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const filteredEligible = trimmedQuery
+    ? eligible.filter((row) => {
+        const name = row.member?.name?.toLowerCase() || '';
+        const email = row.member?.email?.toLowerCase() || '';
+        const phone = row.member?.phone?.toLowerCase() || '';
+        const planName = row.plan?.planName?.toLowerCase() || '';
+        return (
+          name.includes(trimmedQuery) ||
+          email.includes(trimmedQuery) ||
+          phone.includes(trimmedQuery) ||
+          planName.includes(trimmedQuery)
+        );
+      })
+    : eligible;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -237,6 +256,37 @@ const AttendancePage = () => {
         )}
       </div>
 
+      {/* Search Bar */}
+      {!loading && eligible.length > 0 && (
+        <div className="gd-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-silver-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search member by name, email, phone, or plan..."
+              className="gd-input pl-10 pr-9"
+              aria-label="Search eligible members"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-silver-muted hover:text-silver-bright transition-colors"
+                aria-label="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-silver-muted px-1 whitespace-nowrap">
+            Showing <strong className="text-silver-bright">{filteredEligible.length}</strong> of{' '}
+            <strong className="text-silver-bright">{eligible.length}</strong> eligible member(s)
+          </p>
+        </div>
+      )}
+
       {/* Member Attendance Sheet */}
       <div className="gd-card overflow-hidden">
         {loading ? (
@@ -252,6 +302,21 @@ const AttendancePage = () => {
               </Link>
             }
           />
+        ) : filteredEligible.length === 0 ? (
+          <EmptyState
+            icon={Search}
+            title="No matching members found"
+            description={`No eligible member matches "${searchQuery.trim()}". Try a different name, email, phone, or plan.`}
+            action={
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="gd-btn-secondary"
+              >
+                Clear Search
+              </button>
+            }
+          />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -264,7 +329,7 @@ const AttendancePage = () => {
                 </tr>
               </thead>
               <tbody>
-                {eligible.map((row) => {
+                {filteredEligible.map((row) => {
                   const id = row.member._id;
                   const isSaving = Boolean(savingMemberIds[id]) || bulkSaving;
                   return (
